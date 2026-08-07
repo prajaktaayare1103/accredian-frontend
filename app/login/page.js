@@ -74,14 +74,20 @@ async function fetchWithRetry(url, options, retries = 3) {
 
     const data = await res.json();
 
-    if (!res.ok) {
-      setError(data.message || "Login failed");
-      setLoading(false);
-      return;
-    }
+console.log("Response status:", res.status);
+console.log("Response data:", data);
 
-    router.push("/");
-    router.refresh();
+if (!res.ok) {
+  setError(data.message || "Login failed");
+  setLoading(false);
+  return;
+}
+
+console.log("About to navigate...");
+
+router.push("/");
+
+console.log("router.push called");
   } catch (err) {
     console.error(err);
 
